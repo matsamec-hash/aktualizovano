@@ -84,5 +84,7 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    // Astro 7 / Vite 8: bez cíle by ubývaly -webkit- prefixy a měnily se media queries
+    build: { cssTarget: ['chrome107', 'edge107', 'firefox104', 'safari16'] },
   },
 });
