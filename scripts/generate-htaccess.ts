@@ -237,7 +237,7 @@ async function main() {
   lines.push('  Header always set X-Frame-Options "SAMEORIGIN"');
   lines.push('  Header always set Referrer-Policy "strict-origin-when-cross-origin"');
   lines.push('  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(self), payment=()"');
-  lines.push(`  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://analytika.samecdigital.com 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://cdn.samecdigital.com; font-src 'self'; connect-src 'self' https://analytika.samecdigital.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests; frame-src 'self' https://www.youtube.com"`);
+  lines.push(`  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://analytika.samecdigital.com 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://cdn.samecdigital.com; font-src 'self'; connect-src 'self' https://analytika.samecdigital.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests; frame-src 'self' https://www.youtube.com"`);
   lines.push("</IfModule>");
   lines.push("");
   lines.push("# === Static asset caching ===");

@@ -9,27 +9,31 @@ import Base from "../layouts/Base.astro";
 </Base>
 
 <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
-<script type="module" is:inline>
-  import { PagefindUI } from '/pagefind/pagefind-ui.js';
-  new PagefindUI({
-    element: '#search',
-    showImages: false,
-    showSubResults: true,
-    autofocus: true,
-    translations: {
-      placeholder: 'Hledat článek',
-      clear_search: 'Vymazat',
-      load_more: 'Načíst další výsledky',
-      search_label: 'Hledat',
-      filters_label: 'Filtry',
-      zero_results: 'Žádné výsledky pro „[SEARCH_TERM]"',
-      many_results: '[COUNT] výsledků pro „[SEARCH_TERM]"',
-      one_result: '[COUNT] výsledek pro „[SEARCH_TERM]"',
-      alt_search: 'Žádné výsledky pro „[SEARCH_TERM]" — zkuste „[DIFFERENT_TERM]"',
-      search_suggestion: 'Žádné výsledky pro „[SEARCH_TERM]". Zkuste hledat:',
-      searching: 'Hledám…',
-    },
-  });
+<!-- pagefind-ui.js je klasický skript (jen window.PagefindUI, žádné ES exporty), takže se nesmí importovat; /pagefind/ vzniká až po buildu. -->
+<script is:inline src="/pagefind/pagefind-ui.js"></script>
+<script is:inline>
+  (() => {
+    if (!window.PagefindUI) return;
+    new PagefindUI({
+      element: '#search',
+      showImages: false,
+      showSubResults: true,
+      autofocus: true,
+      translations: {
+        placeholder: 'Hledat článek',
+        clear_search: 'Vymazat',
+        load_more: 'Načíst další výsledky',
+        search_label: 'Hledat',
+        filters_label: 'Filtry',
+        zero_results: 'Žádné výsledky pro „[SEARCH_TERM]"',
+        many_results: '[COUNT] výsledků pro „[SEARCH_TERM]"',
+        one_result: '[COUNT] výsledek pro „[SEARCH_TERM]"',
+        alt_search: 'Žádné výsledky pro „[SEARCH_TERM]" — zkuste „[DIFFERENT_TERM]"',
+        search_suggestion: 'Žádné výsledky pro „[SEARCH_TERM]". Zkuste hledat:',
+        searching: 'Hledám…',
+      },
+    });
+  })();
 </script>
 
 <style is:global>
